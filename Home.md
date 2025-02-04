@@ -2,12 +2,46 @@ Welcome to the xmm2athena-OM wiki!
 
 # Intro
 
-The start is using the XMM-Newton Optical Monitor SUSS catalogue (version 5.0 initially, https://www.cosmos.esa.int/web/xmm-newton/om-catalogue), produced by the European Space Astronomy Centre (ESAC, Madrid, Spain). We refer to the ESA web page for a description of the columns in the main and summary of observations extensions of the catalogue fits file. Up to, and including version 5 the SUSS was produced using bespoke software. The later versions are based on the standard SAS processing. A refereed paper on the first version can be found in [Page M.J. et al. (2012)](http://adsabs.harvard.edu/abs/2012MNRAS.426..903P). 
+The input catalogue is the XMM-Newton Optical Monitor SUSS catalogue (version 5.0 initially, https://www.cosmos.esa.int/web/xmm-newton/om-catalogue), produced by the European Space Astronomy Centre (ESAC, Madrid, Spain). We refer to the ESA web page for a description of the columns in the main and summary of observations extensions of the catalogue fits file. Up to, and including version 5 the SUSS was produced using bespoke software. The later versions are based on the standard SAS processing. A refereed paper on the first version can be found in [Page M.J. et al. (2012)](http://adsabs.harvard.edu/abs/2012MNRAS.426..903P). 
 
+# Software
+
+We used **TopCat** and its scripting language **Stilts**.
+
+For processing **Stilts** we either used shell scripts (**bash** or **sh**) or embedded the command in **python** using the **os.system()** call. 
+ 
 
 # first step in producing a single source catalogue for the SUSS
 
-The SUSS main catalogue lists for each observation positions, but the epoch of observation is only accessible through the link to the Summary of observations. The epoch of the observation is first added to each observation of the main catalogue.
+The SUSS main catalogue lists for each observation source positions, but the epoch of observation is only accessible through the link to the Summary of observations. This saves space optimising the catalogue size. To ease processing the epoch of the observation is first added to each source observation of the main catalogue. 
+
+# preparation of a subset of Gaia DR3 
+
+with proper motions larger than 25 milli-arcseconds per year. The XMM-Newton mission just celebrated its 25-year since launch (Dec 10, 1999-2024), so stars with a proper motion of that limit have moved by now 0.625 arc seconds. That is close to, but smaller than, the positional accuracy of XMM-OM sources which is in the range 0.5 to 2.5 arcseconds based on (a later) position match of SUSS 5.0 to the Gaia DR3 sources after placing them on the same epoch. 
+
+# source classification 
+
+For the classification of sources into three categories, namely stars, quasi-stellar objects (QSO) and galaxies, we have chosen a conservative approach. Instead of using the most commonly adopted machine learning methods, we use the Naive Bayes Optimized Inference (CLAXBOI) as implemented for X-rays by [Hugo Tranin](https://github.com/htranin/classificationXray) with appropriate modifications, using mainly the **classify_new.py** module. We provided training sets for each category as detailed below.
+
+# training sets
+
+For the extragalactic sources we used spectroscopic identifications from matching to the SDSS. Only the highest quality identifications in the SDSS catalogue were used. 
+
+For the stars we used sources matched to Gaia DR3 with significant proper motions. Sources with a large relative PM error were excluded, with PM/error > 10. 
+
+# ancillary data
+
+We 
+
+
+
+
+
+
+
+
+
+
 
 
 ###### this wiki is in progress. More will be added. #####
