@@ -11,7 +11,7 @@ We used **TopCat** and its scripting language **Stilts**.
 For processing **Stilts** we either used shell scripts (**bash** or **sh**) or embedded the command in **python** using the **os.system()** call. 
  
 
-# First step in producing a single source catalogue for the SUSS
+# Producing a single source catalogue for the SUSS
 
 The SUSS main catalogue lists for each observation source positions, but the epoch of observation is only accessible through the link to the Summary of observations. This saves space optimising the catalogue size. To ease processing the epoch of the observation is first added to each source observation of the main catalogue. 
 
@@ -21,8 +21,10 @@ with proper motions (PM) larger than 25 milli-arcseconds per year. The XMM-Newto
 
 # Matching method
 
-There are several algorithms/methods available. One is provided by the CDS within TopCat/Stilts and is based on distance between sources. A more sophisticated method also includes source density in the field in order to assign a probability of a good match, and this is Francois-Xavier Pineauxs [Xarches/Arches](http://serendib2023.astro.unistra.fr/ARCHESWebService/XMatchARCHES), while johannes Buchners [nway](https://github.com/JohannesBuchner/nway) is a Bayesian matching code which allows inclusion of other priors. We used for the SUSS 5.0 matching the Arches method which involved uploading for each _obsid_ the sources in SUSS and in the Gaia subset with PM. 
-Matches with a probability of match > 0.5 were selected. 
+There are several algorithms/methods available. One is provided by the CDS within TopCat/Stilts and is based on distance between sources. A more sophisticated method also includes source density in the field in order to assign a probability of a good match, and this is Francois-Xavier Pineauxs [Xarches/Arches](http://serendib2023.astro.unistra.fr/ARCHESWebService/XMatchARCHES), while johannes Buchners [nway](https://github.com/JohannesBuchner/nway) is a Bayesian matching code which allows inclusion of other priors. We used for the SUSS 5.0 matching the "Arches" method which involved uploading for each _obsid_ the sources in SUSS and in the Gaia subset with PM. 
+Matches with a probability of match > 0.5 were selected. This method was used for producing the work under the XMM2Athena project.
+
+This method proved to be time-consuming: many uploads, repeats for overlapping pointings, service interruptions requiring restarts. Therefore, for future work the matching was implemented using the CDS Xmatch method, selecting all obsids within an epoch range of 0.1 year, and combining obsids with the same pointing within some pointing tolerance. 
 
 # Source classification 
 
