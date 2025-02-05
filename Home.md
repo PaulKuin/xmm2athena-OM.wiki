@@ -17,7 +17,12 @@ The SUSS main catalogue lists for each observation source positions, but the epo
 
 # Preparation of a subset of Gaia DR3 
 
-with proper motions larger than 25 milli-arcseconds per year. The XMM-Newton mission just celebrated its 25-year since launch (Dec 10, 1999-2024), so stars with a proper motion of that limit have moved by now 0.625 arc seconds. That is close to, but smaller than, the positional accuracy of XMM-OM sources which is in the range 0.5 to 2.5 arcseconds based on (a later) position match of SUSS 5.0 to the Gaia DR3 sources after placing them on the same epoch. 
+with proper motions (PM) larger than 25 milli-arcseconds per year. The XMM-Newton mission just celebrated its 25-year since launch (Dec 10, 1999-2024), so stars with a proper motion of that limit have moved by now 0.625 arc seconds. That is close to, but smaller than, the positional accuracy of XMM-OM sources which is in the range 0.5 to 2.5 arcseconds based on (a later) position match of SUSS 5.0 to the Gaia DR3 sources after placing them on the same epoch. 
+
+# Matching method
+
+There are several algorithms/methods available. One is provided by the CDS within TopCat/Stilts and is based on distance between sources. A more sophisticated method also includes source density in the field in order to assign a probability of a good match, and this is Francois-Xavier Pineauxs [Xarches/Arches](http://serendib2023.astro.unistra.fr/ARCHESWebService/XMatchARCHES), while johannes Buchners [nway](https://github.com/JohannesBuchner/nway) is a Bayesian matching code which allows inclusion of other priors. We used for the SUSS 5.0 matching the Arches method which involved uploading for each _obsid_ the sources in SUSS and in the Gaia subset with PM. 
+Matches with a probability of match > 0.5 were selected. 
 
 # Source classification 
 
