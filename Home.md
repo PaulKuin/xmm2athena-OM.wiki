@@ -34,7 +34,7 @@ The source brightness ranges from 23 > UVW1 > 12, 23 > U < 12, and 21 < z < 7.
 SIMBAD identified one source as QSO and 4 as AGN, though these have significant 
 proper motion and parallax, so likely are misidentifications. 
 The spectral types are available from SIMBAD for about a sixth of objects, and 
-inspection showed that those are stellar types.
+inspection showed that those are stellar types and include O and B stars.
 
 At this point we should point out that the ancillary data discussed below often do not go as deep (do not include the faintest sources) as the SUSS 5.0 data. This applies also to the ancillary data for the training set. 
 
