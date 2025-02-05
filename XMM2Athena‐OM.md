@@ -1,5 +1,5 @@
 
-**_ notes on the further processing, classification, and variability studies_**
+** notes on the further processing, classification, and variability studies **
 
 # Intro
 
