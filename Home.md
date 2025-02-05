@@ -23,7 +23,7 @@ with proper motions larger than 25 milli-arcseconds per year. The XMM-Newton mis
 
 For the classification of sources into three categories, namely stars, quasi-stellar objects (QSO) and galaxies, we have chosen a conservative approach. Instead of using the most commonly adopted machine learning methods, we use the Naive Bayes Optimized Inference (CLAXBOI) as implemented for X-rays by [Hugo Tranin](https://github.com/htranin/classificationXray) with appropriate modifications, using mainly the **classify_new.py** module. We provided training sets for each category as detailed below.
 
-# training sets
+## training sets
 
 For the extragalactic sources we used spectroscopic identifications from matching to the SDSS-16. Only the highest quality identifications in the SDSS catalogue were used with sdd_cl 2 or 3. Any selected objects with significant PM were removed as they are likely Galactic.
 
@@ -37,7 +37,7 @@ The spectral types are available from SIMBAD for about a sixth of objects, and
 inspection showed that those are stellar types.
 
 
-# ancillary data
+## ancillary data
 
 We decided to make colour indices (differences in magnitudes in different bands) key parameters for our classification. They are namely independent of distance and so will not produces a bias. To accomplish the broadest spectral coverage we therefore included the redder bands of several surveys. For these a typical positional accuracy of 3 arcseconds has been adopted for providing a match to SUSS 5.0. The  
 
