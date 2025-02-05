@@ -11,15 +11,15 @@ We used **TopCat** and its scripting language **Stilts**.
 For processing **Stilts** we either used shell scripts (**bash** or **sh**) or embedded the command in **python** using the **os.system()** call. 
  
 
-# first step in producing a single source catalogue for the SUSS
+# First step in producing a single source catalogue for the SUSS
 
 The SUSS main catalogue lists for each observation source positions, but the epoch of observation is only accessible through the link to the Summary of observations. This saves space optimising the catalogue size. To ease processing the epoch of the observation is first added to each source observation of the main catalogue. 
 
-# preparation of a subset of Gaia DR3 
+# Preparation of a subset of Gaia DR3 
 
 with proper motions larger than 25 milli-arcseconds per year. The XMM-Newton mission just celebrated its 25-year since launch (Dec 10, 1999-2024), so stars with a proper motion of that limit have moved by now 0.625 arc seconds. That is close to, but smaller than, the positional accuracy of XMM-OM sources which is in the range 0.5 to 2.5 arcseconds based on (a later) position match of SUSS 5.0 to the Gaia DR3 sources after placing them on the same epoch. 
 
-# source classification 
+# Source classification 
 
 For the classification of sources into three categories, namely stars, quasi-stellar objects (QSO) and galaxies, we have chosen a conservative approach. Instead of using the most commonly adopted machine learning methods, we use the Naive Bayes Optimized Inference (CLAXBOI) as implemented for X-rays by [Hugo Tranin](https://github.com/htranin/classificationXray) with appropriate modifications, using mainly the **classify_new.py** module. We provided training sets for each category as detailed below.
 
