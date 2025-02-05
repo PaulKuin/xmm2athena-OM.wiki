@@ -25,13 +25,21 @@ For the classification of sources into three categories, namely stars, quasi-ste
 
 # training sets
 
-For the extragalactic sources we used spectroscopic identifications from matching to the SDSS. Only the highest quality identifications in the SDSS catalogue were used. 
+For the extragalactic sources we used spectroscopic identifications from matching to the SDSS-16. Only the highest quality identifications in the SDSS catalogue were used with sdd_cl 2 or 3. Any selected objects with significant PM were removed as they are likely Galactic.
 
-For the stars we used sources matched to Gaia DR3 with significant proper motions. Sources with a large relative PM error were excluded, with PM/error > 10. 
+For the stars we used sources matched to Gaia DR3 with significant proper motions with position difference < 1.5 arcsec at the observed epoch. Sources with a large relative PM error were excluded, with PM/error > 30 while requiring also PM > 30 mas/yr. 
+Examining this set we find sources in the parallax range from 0.1 to 90 mas/yr, 
+with the majority at distances ranging from 10 pc to 2 kpc, and a few up to 10kpc.
+The source brightness ranges from 23 > UVW1 > 12, 23 > U < 12, and 21 < z < 7.
+SIMBAD identified one source as QSO and 4 as AGN, though these have significant 
+proper motion and parallax, so likely are misidentifications. 
+The spectral types are available from SIMBAD for about a sixth of objects, and 
+inspection showed that those are stellar types.
+
 
 # ancillary data
 
-We 
+We decided to make colour indices (differences in magnitudes in different bands) key parameters for our classification. They are namely independent of distance and so will not produces a bias. To accomplish the broadest spectral coverage we therefore included the redder bands of several surveys. For these a typical positional accuracy of 3 arcseconds has been adopted for providing a match to SUSS 5.0. The  
 
 
 
