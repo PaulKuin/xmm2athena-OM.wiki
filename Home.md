@@ -36,6 +36,8 @@ proper motion and parallax, so likely are misidentifications.
 The spectral types are available from SIMBAD for about a sixth of objects, and 
 inspection showed that those are stellar types.
 
+At this point we should point out that the ancillary data discussed below often do not go as deep (do not include the faintest sources) as the SUSS 5.0 data. This applies also to the ancillary data for the training set. 
+
 
 ## ancillary data
 
