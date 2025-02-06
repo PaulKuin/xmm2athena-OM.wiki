@@ -1,5 +1,7 @@
 ###    notes on the further processing, classification, and variability studies
 
+**Under development!!!**
+
 # Intro
 
 The input catalogue is the XMM-Newton Optical Monitor SUSS catalogue (version 5.0 initially, https://www.cosmos.esa.int/web/xmm-newton/om-catalogue), produced by the European Space Astronomy Centre (ESAC, Madrid, Spain). We refer to the ESA web page for a description of the columns in the main and summary of observations extensions of the catalogue fits file. Up to, and including version 5 the SUSS was produced using bespoke software. The later versions are based on the standard SAS processing. A refereed paper on the first version can be found in [Page M.J. et al. (2012)](http://adsabs.harvard.edu/abs/2012MNRAS.426..903P). 
