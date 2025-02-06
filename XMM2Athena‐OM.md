@@ -145,7 +145,35 @@ from XMMOM_SUSS5.0_Sources_v0_1_aug.fits (on Atrium)]
        2. more than 5 good quality observations
        3. distance to nearest source > 6"
        4. chi-squared-reduced > 5
-       
+ 
+    June 2024
+    So far, we have selected transients based on Nobs and Chi2-reduced, but not selected 
+    on whether the source was detected in the OM processing as extended or pointlike. 
+    That is important because extended sources are measured using isophotal photometry, 
+    and that depends on the exposure time, where the longer exposures exhibit the fainter 
+    outer regions of galaxies. So in the next part we collect the relevant observations 
+    for each source, but then deselect those which have less than 10 pointlike 
+    observations. 
+    
+    25 July 2024 forced chi2 to use only qual=0 data 
+    band, all $N(qual=0) > 10$ & 4N(qual=0)>10$ + $\chi^2_red(qual=0) > 6$ \\
+    uvw2 &   4066 &   48 \\
+    uvm2 &   3533 &   24 \\
+    uvw1 &  23095 &  430 \\
+    u    &  13549 &  275 \\
+    b    &  14399 &  163 \\
+    v    &  15970 &  168 \\
+    all  &  74612 & 1108 \\
+    
+    29Aug 2024: using XMM-OM-SUSS5.0ep_singlerecs_v4_classified_v6.fit... and selecting 
+    UVW2_CHISQ/UVW2_NOBS>5&UVW2_SRCDIST>6&UVW2_QUALITY_FLAG==0&UVW2_NOBS>5|UVM2_CHISQ/UVM2_NOBS>5&UVM2_SRCDIST>6&UVM2_QUALITY_FLAG==0&UVM2_NOBS>5|UVW1_CHISQ/UVW1_NOBS>5&UVW1_SRCDIST>6&UVW1_QUALITY_FLAG==0&UVW1_NOBS>5|U_CHISQ/U_NOBS>5&U_SRCDIST>6&U_QUALITY_FLAG==0&U_NOBS>5|B_CHISQ/B_NOBS>5&B_SRCDIST>6&B_QUALITY_FLAG==0&B_NOBS>5|V_CHISQ/V_NOBS>5&V_SRCDIST>6&V_QUALITY_FLAG==0&V_NOBS>5
+    I obtain 10,632 sources
+    But.. SimbadxSUSS5_variable_sources.fits (V8) only has 3448 records. Writing to 
+    SimbadxSUSS5_variable_sources_alternate.fits in var_lc
+    My code recalculates Chi2red and then the number of sources with chi2red>5 drops to 
+    3448 sources
+
+      
     mkdir var_lc
     
     do in ipython:
