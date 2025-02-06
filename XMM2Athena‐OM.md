@@ -34,13 +34,14 @@ This method proved to be time-consuming: many uploads, repeats for overlapping p
 
     more test
 
+
 # Source classification 
 
 For the classification of sources into three categories, namely stars, quasi-stellar objects (QSO) and galaxies, we have chosen a conservative approach. Instead of using the most commonly adopted machine learning methods, we use the Naive Bayes Optimized Inference (CLAXBOI) as implemented for X-rays by [Hugo Tranin](https://github.com/htranin/classificationXray) with appropriate modifications, using mainly the **classify_new.py** module. We provided training sets for each category as detailed below.
 
 ## training sets
 
-For the extragalactic sources we used spectroscopic identifications from matching to the SDSS-16. Only the highest quality identifications in the SDSS catalogue were used with sdd_cl 2 or 3. Any selected objects with significant PM were removed as they are likely Galactic.
+For the extragalactic sources we used spectroscopic identifications from matching to the SDSS-16. Only the highest quality identifications in the SDSS catalogue with spectroscopic redshift zsp were used with sdss_cl flag set for galaxies or pointlike for QSO. We required zsp/error > 30 and quality=2 or 3. 
 
 For the stars we used sources matched to Gaia DR3 with significant proper motions with position difference < 1.5 arcsec at the observed epoch. Sources with a large relative PM error were excluded, with PM/error > 30 while requiring also PM > 30 mas/yr. 
 Examining this set we find sources in the parallax range from 0.1 to 90 mas/yr, 
@@ -59,7 +60,70 @@ At this point we should point out that the ancillary data discussed below often 
 We decided to make colour indices (differences in magnitudes in different bands) key parameters for our classification. They are namely independent of distance and so will not produces a bias. To accomplish the broadest spectral coverage we therefore included the redder bands of several surveys. For these a typical positional accuracy of 3 arcseconds has been adopted for providing a match to SUSS 5.0. The  
 
 
+## details on the production of a single source catalogue
 
+In order to create a catalogue with just one row for each object/source, the data for those 
+sources with multiple rows (observations) were combined. Since this involved the 
+magnitudes and errors for the six OM filters, a weighted mean was computed based on 
+the magnitude errors by weighting by its variance. In addition, for variable sources 
+the spread in magnitudes was compared to the errors in the measured magnitudes to 
+produce an indication of variability in the form of the chi-squared. This chi-squared however 
+includes also observations flagged as having quality problems. The combination was made on the basis of the 
+IAUNAME designation of each object.
+
+A few objects in the catalogue had multiple IAUNAME designations due to their proper 
+motion, and those were combined as well in a second iteration.
+
+The single source catalogue was then further augmented by matching within 3.0 arcseconds 
+with the Pan-STARRS, SkyMapper, UKIDS, and VIRGO catalogues, and adding magnitudes and 
+errors for many bands. Included were V, u, g, r, i, z, J, H, K, and WISE W1,W2,W3,W4 
+bands, all, if necessary, converted to the AB magnitudes system. 
+
+We have the following statistics
+
+   total number of SUSS 5.0 objects: 5,965,241
+
+    band(***)  number   variable(*)
+    ------- --------- -------- 
+    OM_UVW2   270,669   56,196
+    OM_UVM2   605,380   98,213
+    OM_UVW1 3,032,806  539,293
+    OM_U    1,787,315  268,583
+    OM_B    1,047,292  191,788
+    OM_V    1,530,269  300,549(**)
+    u_M     2,350,623
+    g_M     3,299,500
+    r_M     3,450,347
+    i_M     3,310,077
+    z_M     3,243,624
+    y_M     2,312,799
+    J_M     1,199,976
+    H_M       206,977
+    K_M     1,032,516
+    WISE_W1 1,793,060
+    WISE_W2 1,793,069
+    WISE_W3 1,791,815
+    WISE_W4 1,792,226
+
+
+    Notes:
+    (*) the variability is based on 
+    (**) most objects with the OM_V variable flag have no entry in Gaia DR3 (only 4,144 have);
+        It should be noted that the OM V magnitude distribution is not anomalous. This 
+        suggests 19.6% of sources are not in the Gaia DR3 due to variability. 
+    (***) Numbers from merged PanSTARRS, SkyMapper, UKIDS, VIRGO, and SDSS have _M.
+
+XMMOM_SUSS5.0_Sources_v0_1_aug.fits: Of the total, 1.345,077 objects only have OM 
+magnitudes; Of those. only 2872 have a Gaia DR3 counterpart. This is only 0.21%, which is mostly due to the brightness limit of Gaia being 21 and otherwise suggesting
+that these 1,342,205 UV sources are UV-bright. Saved in uv_bright_sources.fits: one sees 
+two components on the sky plot, one evenly distributed, another with clumps in a few  
+spots, like for the LMC and SMC, and the CDFS.   A UV colour-colour plot shows that these 
+UV sources are centered on colours uvw2-uvm2 = 0.1, uvm2-uvw1 = 0.25. Therefore these are 
+likely not stars. 
+[uv_bright_sources.fits subset from XMMOM_SUSS5.0_Sources_v0_1_traininginput.fits, the 
+latter which was made by computing mean magnitudes and colours and adding a class 
+(stars:0, QSO:1, galaxies:2) for the training sets and was a further enhancement 
+from XMMOM_SUSS5.0_Sources_v0_1_aug.fits (on Atrium)]
 
 
 
