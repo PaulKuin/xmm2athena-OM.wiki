@@ -39,6 +39,22 @@ Matches with a probability of match > 0.5 were selected. This method was used fo
 This method proved to be time-consuming: many uploads, repeats for overlapping pointings, service interruptions requiring restarts. Therefore, for future work the matching was implemented using the CDS Xmatch method, selecting all obsids within an epoch range of 0.1 year, and combining obsids with the same pointing within some pointing tolerance. 
 
 ## Example 
+
+you will need python installed, with packages astropy, cdshealpix
+
+decide on your directory structure
+
+download SUSS 
+
+make a tests directory to check if it works
+
+in the tests directory create a SUSS subset using make_testset.sh
+make_testset.sh may need editing of the locations for files and directories
+
+in single_source match2gaiadr3_positions2Epoch2000 edit the locations in the Global section
+
+
+
     test
     test
 
