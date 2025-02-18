@@ -48,10 +48,24 @@ download SUSS
 
 make a tests directory to check if it works
 
-in the tests directory create a SUSS subset using make_testset.sh
+in the tests directory create a SUSS subset using make_testset.sh 
 make_testset.sh may need editing of the locations for files and directories
 
-in single_source match2gaiadr3_positions2Epoch2000 edit the locations in the Global section
+Download the subset from Gaia DR3+ with PM >25 mas/y (see example in match2gaiadr3_positions2Epoch2000.py
+
+in single_source match2gaiadr3_positions2Epoch2000.py edit the locations in the Global section and any other parameters that need adjustment
+
+run in ipython:
+    ipython
+    from single_source import match2gaiadr3_positions2Epoch2000 as mat
+    mat.mainx()
+
+The matching radius has been set to 2.5" because after that the number of false positives starts to increase. 
+
+The result is a fits file for each slice of epoch. With that set to 0.1 yr, for 20 years there are 200 files. Each has two extensions, one for the matches that have PM > 25 mas/yr and another where there was no match. 
+The processing takes about 16 hours on a MacBook Pro. 
+
+
 
 
 
