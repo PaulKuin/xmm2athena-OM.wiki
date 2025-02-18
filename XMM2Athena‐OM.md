@@ -23,11 +23,16 @@ with proper motions (PM) larger than 25 milli-arcseconds per year. The XMM-Newto
 
 ### example of retrieval of the high PM data 
 
-    go to: https://gea.esac.esa.int/archive/ and log in and 
-    select from table gaiadr3 lite catalogue all sources with PM>25
+    go to: https://gea.esac.esa.int/archive/ ,log in to your account and 
+    in "advanced ADL" select from the gaia DR3 catalogue all sources with PM>25
 
-    SELECT TOP 30000000 * FROM gaiadr3.gaia_source_lite
-    WHERE (gaiadr3.gaia_source_lite.pmra*gaiadr3.gaia_source_lite.pmra+gaiadr3.gaia_source_lite.pmdec*gaiadr3.gaia_source_lite.pmdec) > 625
+    SELECT TOP 30100100 gaia_source.designation,gaia_source.source_id,gaia_source.ra,
+    gaia_source.ra_error,gaia_source.dec,gaia_source.dec_error,gaia_source.parallax,
+    gaia_source.parallax_over_error,gaia_source.pm,gaia_source.pmra,gaia_source.pmra_error,
+    gaia_source.pmdec,gaia_source.pmdec_error,gaia_source.phot_g_mean_mag,gaia_source.bp_rp,
+    gaia_source.bp_g,gaia_source.g_rp,gaia_source.non_single_star
+    FROM gaiadr3.gaia_source 
+    WHERE (gaiadr3.gaia_source.pm>=25.0)
 
     download the result to get => gaiadr3_highpm
 
