@@ -23,7 +23,8 @@ with proper motions (PM) larger than 25 milli-arcseconds per year. The XMM-Newto
 
 ### example of retrieval of the high PM data 
 
-    go to: https://gea.esac.esa.int/archive/ and log in and select from table gaiadr3 lite catalogue all sources with PM>25
+    go to: https://gea.esac.esa.int/archive/ and log in and 
+    select from table gaiadr3 lite catalogue all sources with PM>25
 
     SELECT TOP 30000000 * FROM gaiadr3.gaia_source_lite
     WHERE (gaiadr3.gaia_source_lite.pmra*gaiadr3.gaia_source_lite.pmra+gaiadr3.gaia_source_lite.pmdec*gaiadr3.gaia_source_lite.pmdec) > 625
@@ -53,7 +54,7 @@ make_testset.sh may need editing of the locations for files and directories
 
 Download the subset from Gaia DR3+ with PM >25 mas/y (see example in match2gaiadr3_positions2Epoch2000.py
 
-in single_source match2gaiadr3_positions2Epoch2000.py edit the locations in the Global section and any other parameters that need adjustment
+In single_source match2gaiadr3_positions2Epoch2000.py edit the locations in the Global section and any other parameters that need adjustment
 
 run in ipython:
     ipython
