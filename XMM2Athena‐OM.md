@@ -106,6 +106,11 @@ filter by filter basis.
 For those with multiple observations (_NOBS) the chi-squared is computed and listed along 
 with the number of observations. Those are regardless of quality. A separate chi-squared-reduced 
 (chi-squared/(Nobs(q=0)-1)) is computed using only the good quality observations. 
+
+Finally, the quality flags were ordered in a hopefully better order of importance for deciding 
+on the quality flag to assign to the median magnitude. However, the flag order was restored to that 
+used for the main SUSS catalogue.
+
 The results are written to a table in csv format. 
 
 For the suss test data set of 7279 observations, 2589 single sources were thus found. 
