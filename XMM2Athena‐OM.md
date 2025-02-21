@@ -50,11 +50,12 @@ This method proved to be time-consuming: many uploads, repeats for overlapping p
 
     decide on your directory structure
 
-    download SUSS 
+    download SUSS (search for XMM SUSS download)
 
-    make a tests directory to check if it works
+    make a tests directory to check if it all works
 
-    in the tests directory create a SUSS subset using make_testset.sh 
+    in the tests directory create a SUSS subset putting make_testset.sh 
+    and add_summary_to_srclist.py there and running make_testset.sh.
     make_testset.sh may need editing of the locations for files and directories
 
     Download the subset from Gaia DR3+ with PM >25 mas/y (see example in match2gaiadr3_positions2Epoch2000.py
@@ -64,9 +65,11 @@ This method proved to be time-consuming: many uploads, repeats for overlapping p
 
     run in ipython:
 
-    ipython
-    from single_source import match2gaiadr3_positions2Epoch2000 as mat
-    mat.mainx()
+    >ipython
+    >from single_source import match2gaiadr3_positions2Epoch2000 as mat
+    >mat.mainx()
+    >x = mat.finalise()
+    >x.stilts_process()
 
     The matching radius has been set to 2.5" because after that the number 
     of false positives starts to increase. 
@@ -75,13 +78,23 @@ This method proved to be time-consuming: many uploads, repeats for overlapping p
     20 years there are 200 files. Each has two extensions, one for the matches that 
     have PM > 25 mas/yr and another where there was no match. 
 
-    The processing takes about 16 hours on a MacBook Pro. 
+    The processing of the whole suss6.2 takes about 16 hours on a MacBook Pro; for the 
+    test data set it is minutes at most. 
 
-    then, these need to be combined, and further matches to GaiaDr3 for the other
-    sources
- 
-     mat.finalise()
+    you will get for each epoch period a file cat_out_yyyy.y.fits and these are initially
+    combined in match_all.fits and nomatch_all.fits. Next these are all matched to 
+    the cds gaia DR3 using xmatch, giving gaia_pm_match.fits and gaia_no_pm_match.fits:
 
+       The gaia_pm_match.fits had both some columns from the match to the local 
+       high PM gaia dr3 catalogue which was used to compute the Epoch 2000 positions 
+       (J2000) and the match. Comparing the PM from the initial match to the CDS 
+       match gives a few discrepancies which are flagged in column mismatchedPM.
+
+    After removal from the columns from the initial high PM file match, both files 
+    are combined into sussxgaiadr3_ep2000.fits. 
+
+    sussxgaiadr3_ep2000.fits has duplicate entries for sources observed in multiple epoch 
+    and is now used as input to create a single source catalogue.
 
 
 
