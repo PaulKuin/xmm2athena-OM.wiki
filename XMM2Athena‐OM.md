@@ -96,6 +96,32 @@ This method proved to be time-consuming: many uploads, repeats for overlapping p
     sussxgaiadr3_ep2000.fits has duplicate entries for sources observed in multiple epoch 
     and is now used as input to create a single source catalogue.
 
+The creation of the single source catalogue is done in two steps. In the first step 
+for each source name "IAUNAME" the observations of that source are collected. 
+The observed magnitudes are use to derive the median magnitude excluding observations
+where there are some with data quality flag =0 (good) and just using the good quality 
+ones. If there are no good quality ones the median is taken anyway. This is done on a 
+filter by filter basis.
+
+For those with multiple observations (_NOBS) the chi-squared is computed and listed along 
+with the number of observations. Those are regardless of quality. A separate chi-squared-reduced 
+(chi-squared/(Nobs(q=0)-1)) is computed using only the good quality observations. 
+The results are written to a table in csv format. 
+
+For the suss test data set of 7279 observations, 2589 single sources were thus found. 
+
+    In [4]: from single_source import single_source_cat_v2 as ssc
+
+    In [5]: ssc.mainsub(ssc.chunk)
+    reading /Volumes/DATA11/data/catalogs/test/sussxgaiadr3_ep2000.fits ...
+
+    the result is then in /Volumes/DATA11/data/catalogs/test/sussxgaiadr3_ep2000_singlerecs.csv
+
+However, a few sources may have had such a large proper motion and have been observed far
+enough in time to have been given multiple "IAUNAME" identifiers. So we can run another 
+script to find those sources with the same position at Epoch2000 but with different IAUNAME. 
+
+
 
 
 
