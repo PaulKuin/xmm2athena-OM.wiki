@@ -123,8 +123,21 @@ For the suss test data set of 7279 observations, 2589 single sources were thus f
     the result is then in /Volumes/DATA11/data/catalogs/test/sussxgaiadr3_ep2000_singlerecs.csv
 
 However, a few sources may have had such a large proper motion and have been observed far
-enough in time to have been given multiple "IAUNAME" identifiers. So we can run another 
+enough apart in time to have been given multiple "IAUNAME" identifiers. So we can run another 
 script to find those sources with the same position at Epoch2000 but with different IAUNAME. 
+
+    In [24]: from single_source import single_source_cat_mergepm_v2 as ssc2
+    In [24]: ssc2.mainsub2(ssc2.chunk)
+
+This runs on the test catalogue with input "sussxgaiadr3_ep2000_singlerecs.csv" see the 
+global section in the code single_source.single_source_cat_mergepm_v2.py, but there were 
+some upgrades needed due to changes to the Python and Numpy so to be sure will depends on 
+running on the whole catalogue.
+
+
+## ancillary data
+
+We decided to make colour indices (differences in magnitudes in different bands) key parameters for our classification. They are namely independent of distance and so will not produces a bias. To accomplish the broadest spectral coverage we therefore included the redder bands of several surveys. For these a typical positional accuracy of 3 arcseconds has been adopted for providing a match to SUSS.  
 
 
 
@@ -149,10 +162,6 @@ inspection showed that those are stellar types and include O and B stars.
 
 At this point we should point out that the ancillary data discussed below often do not go as deep (do not include the faintest sources) as the SUSS 5.0 data. This applies also to the ancillary data for the training set. 
 
-
-## ancillary data
-
-We decided to make colour indices (differences in magnitudes in different bands) key parameters for our classification. They are namely independent of distance and so will not produces a bias. To accomplish the broadest spectral coverage we therefore included the redder bands of several surveys. For these a typical positional accuracy of 3 arcseconds has been adopted for providing a match to SUSS 5.0. The  
 
 
 ## details on the production of a single source catalogue
