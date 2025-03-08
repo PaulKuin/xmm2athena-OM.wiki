@@ -122,6 +122,11 @@ For the suss test data set of 7279 observations, 2589 single sources were thus f
 
     the result is then in /Volumes/DATA11/data/catalogs/test/sussxgaiadr3_ep2000_singlerecs.csv
 
+Next we remove a lot of columns that came along with the match to GaiaDR3 : 
+
+    ./stilts_trim_gaia_cols.csh   sussxgaiadr3_ep2000_singlerecs_stage2.csv 
+    mv single_source_cat_trimmed.fits singlesourcecat2.fits
+
 However, a few sources may have had such a large proper motion and have been observed far
 enough apart in time to have been given multiple "IAUNAME" identifiers. So we can run another 
 script to find those sources with the same position at Epoch2000 but with different IAUNAME. 
@@ -129,16 +134,14 @@ script to find those sources with the same position at Epoch2000 but with differ
     In [24]: from single_source import single_source_cat_mergepm_v2 as ssc2
     In [24]: ssc2.mainsub2(ssc2.chunk)
 
-This runs on the test catalogue with input "sussxgaiadr3_ep2000_singlerecs.csv" see the 
-global section in the code single_source.single_source_cat_mergepm_v2.py, but there were 
-some upgrades needed due to changes to the Python and Numpy so to be sure will depends on 
-running on the whole catalogue.
+The latter takes about 2 hours for SUSS, mainly because all records are rewritten in csv format. 
 
-Next we remove a lot of columns that came along with the match to GaiaDR3 : 
-
-    ./stilts_trim_gaia_cols.csh   sussxgaiadr3_ep2000_singlerecs_stage2.csv 
-    mv single_source_cat_trimmed.fits singlesourcecat2.fits
-
+This runs on the test or SUSS catalogue with input "sussxgaiadr3_ep2000_singlerecs.fits" and
+output "sussxgaiadr3_ep2000_singlerecs_stg2.fits" (after a join of the low and high PM results.) 
+See also the global section in the python code single_source.single_source_cat_mergepm_v2.py, but 
+there were some upgrades needed due to changes to the Python and Numpy so to be sure will 
+depends on running on the whole catalogue. A recent improvement has been to match high PM 
+sources with different IDs/IAUNAMEs using a clustering approach matching PM and position. 
 
 
 ## ancillary data
