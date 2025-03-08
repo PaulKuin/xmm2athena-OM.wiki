@@ -149,14 +149,15 @@ sources with different IDs/IAUNAMEs using a clustering approach matching PM and 
 We decided to make colour indices (differences in magnitudes in different bands) key parameters for our classification. They are namely independent of distance and so will not produces a bias. To accomplish the broadest spectral coverage we therefore included the redder bands of several surveys. For these a typical positional accuracy of 3 arcseconds has been adopted for providing a match to SUSS.  
 
 First we use CDS Xmatch to Pan-Stars DR1.1, SkyMapper DR4, VISTA VHS and VISTA VIKING DR2, UKIDSS GCS, UKIDSS DR9, UKIDSS LAS DR9,
-UKIDSS DXS DR9, UKIDSS GPS DR6, and AllWise (assumes input file is singlesource2.fits)
+UKIDSS DXS DR9, UKIDSS GPS DR6, and AllWise (assumes input file is singlesource2.fits) For SUSS that took about 20 minutes:
 
     ./stilts_match_suss_to_PS_SM_UKIDSS_VISTA_AllWISE.csh
 
 We do not get a match of the test set with any UKIDSS, and VISTA VIKING, so the output is a file for each match: 
-SUSS_PS.fits, SUSS_GCS.fits SUSS_SM.fits SUSS_VHS.fits SUSS_WIS.fits
+SUSS_PS.fits, SUSS_GCS.fits SUSS_SM.fits SUSS_VHS.fits SUSS_WIS.fits 
 
 These need to be merged. The scripts need to be edited to exclude the missing parts for the test data set. 
+
 
 
 
