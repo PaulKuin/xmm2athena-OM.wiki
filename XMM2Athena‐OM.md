@@ -135,6 +135,13 @@ script to find those sources with the same position at Epoch2000 but with differ
     In [24]: ssc2.mainsub2(ssc2.chunk)
 
 The latter takes about 2 hours for SUSS, mainly because all records are rewritten in csv format. 
+To speed up the low and high PM sources can be processed apart. The code has been prepared for that.
+
+A new column has been added called "mismatchedPM" with a flag 1,2,or 3, with flag set to 1 for a mismatch 
+of the SUSS source to a Gaia high PM source, and then a different Gaia source when doing the 
+full catalogue match to Gaia; set to 2 for high PM sources that were not associated with another 
+SUSS ID/IAUNAME (using a clustering algorithm), and 3 for high PM sources which were found to have 
+observations with multiple ID/IAUNAME and only one IAUNAME was kept. 
 
 This runs on the test or SUSS catalogue with input "sussxgaiadr3_ep2000_singlerecs.fits" and
 output "sussxgaiadr3_ep2000_singlerecs_stg2.fits" (after a join of the low and high PM results.) 
