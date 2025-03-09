@@ -177,6 +177,8 @@ the Petrosian magnitudes. The rest is pretty fast.
 Assuming here all the scripts have been put into the path, like in~/bin. Note that the scripts require edits to make sure the 
 topcat/stilts calls are pointing to the right app. Also, the input catalogue and output catalogue file names should be updated.
 
+[to do notes: merge the sussxgaiadr3_ep2000_singlerecs_stg2.fits with SUSS_aug_v5AB.fits -> SUSS_single_source_cat_aug.fits; modify, then run stilts_joined_mags.py; write stilts scripts to load 'class' column]
+
 # Source classification 
 
 For the classification of sources into three categories, namely stars, quasi-stellar objects (QSO) and galaxies, we have chosen a conservative approach. Instead of using the most commonly adopted machine learning methods, we use the Naive Bayes Optimized Inference (CLAXBOI) as implemented for X-rays by [Hugo Tranin](https://github.com/htranin/classificationXray) with appropriate modifications, using mainly the **classify_new.py** module. We provided training sets for each category as detailed below. 
@@ -202,9 +204,9 @@ no value, or 0 for a star, 1 for a QSO, and 2 for a galaxy. Do that in the follo
    xxxx
    xxxx
 
-## details on the production of a single source catalogue
+## details on the single source catalogue (needs update)
 
-In order to create a catalogue with just one row for each object/source, the data for those 
+Recap: In order to create a catalogue with just one row for each object/source, the data for those 
 sources with multiple rows (observations) were combined. Since this involved the 
 magnitudes and errors for the six OM filters, a weighted mean was computed based on 
 the magnitude errors by weighting by its variance. In addition, for variable sources 
@@ -221,7 +223,7 @@ with the Pan-STARRS, SkyMapper, UKIDS, and VIRGO catalogues, and adding magnitud
 errors for many bands. Included were V, u, g, r, i, z, J, H, K, and WISE W1,W2,W3,W4 
 bands, all, if necessary, converted to the AB magnitudes system. 
 
-We have the following statistics
+We have the following statistics 
 
    total number of SUSS 5.0 objects: 5,965,241
 
@@ -255,8 +257,9 @@ We have the following statistics
         suggests 19.6% of sources are not in the Gaia DR3 due to variability. 
     (***) Numbers from merged PanSTARRS, SkyMapper, UKIDS, VIRGO, and SDSS have _M.
 
-XMMOM_SUSS5.0_Sources_v0_1_aug.fits: Of the total, 1.345,077 objects only have OM 
-magnitudes; Of those. only 2872 have a Gaia DR3 counterpart. This is only 0.21%, which is mostly due to the brightness limit of Gaia being 21 and otherwise suggesting
+"XMMOM_SUSS5.0_Sources_v0_1_aug.fits": Of the total, 1.345,077 objects only have OM 
+magnitudes; Of those. only 2872 have a Gaia DR3 counterpart. This is only 0.21%, which is 
+mostly due to the brightness limit of Gaia being 21 and otherwise suggesting
 that these 1,342,205 UV sources are UV-bright. Saved in uv_bright_sources.fits: one sees 
 two components on the sky plot, one evenly distributed, another with clumps in a few  
 spots, like for the LMC and SMC, and the CDFS.   A UV colour-colour plot shows that these 
