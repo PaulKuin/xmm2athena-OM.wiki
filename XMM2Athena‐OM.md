@@ -158,19 +158,28 @@ We decided to make colour indices (differences in magnitudes in different bands)
 First we use CDS Xmatch to Pan-Stars DR1.1, SkyMapper DR4, VISTA VHS and VISTA VIKING DR2, UKIDSS GCS, UKIDSS DR9, UKIDSS LAS DR9,
 UKIDSS DXS DR9, UKIDSS GPS DR6, and AllWise (assumes input file is singlesource2.fits) For SUSS that took about 20 minutes:
 
-    ./stilts_match_suss_to_PS_SM_UKIDSS_VISTA_AllWISE.csh
+    /bin/csh ~/bin/stilts_match_suss_to_PS_SM_UKIDSS_VISTA_AllWISE.csh
 
 We do not get a match of the test set with any UKIDSS, and VISTA VIKING, so the output is a file for each match: 
 SUSS_PS.fits, SUSS_GCS.fits SUSS_SM.fits SUSS_VHS.fits SUSS_WIS.fits 
 
-These need to be merged. The scripts need to be edited to exclude the missing parts for the test data set. 
+These need to be merged. This is best done for the whole SUSS. First work with the UKIRT data:
 
+    /bin/csh ~/bin/UKIRT_augment.csh
 
+This script takes nearly 6 hours on a Macbook Pro, mainly because the fast method to match to CDS catalogue (Xmatch) does not yield 
+the Petrosian magnitudes. The rest is pretty fast.
 
+    /bin/csh ~/bin/VISTA_merge.csh
+    /bin/csh ~/bin/concat_data_v2.csh
+    /bin/csh ~/bin/Vega_to_AB.csh
+
+Assuming here all the scripts have been put into the path, like in~/bin. Note that the scripts require edits to make sure the 
+topcat/stilts calls are pointing to the right app. Also, the input catalogue and output catalogue file names should be updated.
 
 # Source classification 
 
-For the classification of sources into three categories, namely stars, quasi-stellar objects (QSO) and galaxies, we have chosen a conservative approach. Instead of using the most commonly adopted machine learning methods, we use the Naive Bayes Optimized Inference (CLAXBOI) as implemented for X-rays by [Hugo Tranin](https://github.com/htranin/classificationXray) with appropriate modifications, using mainly the **classify_new.py** module. We provided training sets for each category as detailed below.
+For the classification of sources into three categories, namely stars, quasi-stellar objects (QSO) and galaxies, we have chosen a conservative approach. Instead of using the most commonly adopted machine learning methods, we use the Naive Bayes Optimized Inference (CLAXBOI) as implemented for X-rays by [Hugo Tranin](https://github.com/htranin/classificationXray) with appropriate modifications, using mainly the **classify_new.py** module. We provided training sets for each category as detailed below. 
 
 ## training sets
 
@@ -185,9 +194,13 @@ proper motion and parallax, so likely are misidentifications.
 The spectral types are available from SIMBAD for about a sixth of objects, and 
 inspection showed that those are stellar types and include O and B stars.
 
-At this point we should point out that the ancillary data discussed below often do not go as deep (do not include the faintest sources) as the SUSS 5.0 data. This applies also to the ancillary data for the training set. 
+At this point we should point out that the ancillary data discussed below often do not go as deep (do not include the faintest sources) as the SUSS 5.0 data. This applies also to the ancillary data for the training set.  
 
+A column named 'class' needs to be added to the augmented single source catalogue as this is required by CLAXBOI which has either 
+no value, or 0 for a star, 1 for a QSO, and 2 for a galaxy. Do that in the following way. 
 
+   xxxx
+   xxxx
 
 ## details on the production of a single source catalogue
 
