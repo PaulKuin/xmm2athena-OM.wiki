@@ -177,9 +177,35 @@ the Petrosian magnitudes. The rest is pretty fast.
 Assuming here all the scripts have been put into the path, like in~/bin. Note that the scripts require edits to make sure the 
 topcat/stilts calls are pointing to the right app. Also, the input catalogue and output catalogue file names should be updated.
 
-[to do notes: merge the sussxgaiadr3_ep2000_singlerecs_stg2.fits with SUSS_aug_v5AB.fits -> SUSS_single_source_cat_aug.fits; modify, then run stilts_joined_mags.py; write stilts scripts to load 'class' column]
+Some of the sources have now multiple magnitude measurements from the various surveys which we merge by weighted averaging in 
+
+    /bin/csh ~/bin/stilts_joined_mags.csh 
+
+which calls also the python script of the same name, and with inputs sussxgaiadr3_ep2000_singlerecs_stg2.fits and SUSS_aug_v5AB.fits and output  SUSS_single_source_cat_aug.fits
+During this step some columns are removed from the individual surveys, while also some columns are added for use in the classification.
+
 
 # Source classification 
+
+The columns added for the classification are colours 
+
+      uvw2 - uvm2
+      uvw1 - u
+      uvw1 - Gaia G
+      WISE W2 - W1
+      Gaia G - WISE W1
+      BP - RP 
+
+while a new column is defined that takes advantage of the different PSF in Gaia and groundbased filters to target extended sources
+
+      Gaia_extended 
+
+defined in stilts as 
+
+      '((BII>10.0)||(BII<-10.0))&&(gmag_M<19.0)&&!(ra2000Ep<500.0)?(20.0-gmag_M):((gmag_M>0.0)?(Gmag-gmag_M):(Gmag-V_AB_MAG))';
+
+Finally, use the stilts script "add_class.csh" to create a 'class' column in the catalogue: input SUSS_Gaia_aug_V5AB.fits, output SUSS_Gaia_aug_V5ABc.fits
+
 
 For the classification of sources into three categories, namely stars, quasi-stellar objects (QSO) and galaxies, we have chosen a conservative approach. Instead of using the most commonly adopted machine learning methods, we use the Naive Bayes Optimized Inference (CLAXBOI) as implemented for X-rays by [Hugo Tranin](https://github.com/htranin/classificationXray) with appropriate modifications, using mainly the **classify_new.py** module. We provided training sets for each category as detailed below. 
 
@@ -198,187 +224,59 @@ inspection showed that those are stellar types and include O and B stars.
 
 At this point we should point out that the ancillary data discussed below often do not go as deep (do not include the faintest sources) as the SUSS 5.0 data. This applies also to the ancillary data for the training set.  
 
-A column named 'class' needs to be added to the augmented single source catalogue as this is required by CLAXBOI which has either 
+A column named 'class' needed to be added to the augmented single source catalogue as this is required by CLAXBOI which has either 
 no value, or 0 for a star, 1 for a QSO, and 2 for a galaxy. Do that in the following way. 
 
-   xxxx
-   xxxx
 
-## details on the single source catalogue (needs update)
+## Variable sources
 
-Recap: In order to create a catalogue with just one row for each object/source, the data for those 
-sources with multiple rows (observations) were combined. Since this involved the 
-magnitudes and errors for the six OM filters, a weighted mean was computed based on 
-the magnitude errors by weighting by its variance. In addition, for variable sources 
-the spread in magnitudes was compared to the errors in the measured magnitudes to 
-produce an indication of variability in the form of the chi-squared. This chi-squared however 
-includes also observations flagged as having quality problems. The combination was made on the basis of the 
-IAUNAME designation of each object.
-
-A few objects in the catalogue had multiple IAUNAME designations due to their proper 
-motion, and those were combined as well in a second iteration.
-
-The single source catalogue was then further augmented by matching within 3.0 arcseconds 
-with the Pan-STARRS, SkyMapper, UKIDS, and VIRGO catalogues, and adding magnitudes and 
-errors for many bands. Included were V, u, g, r, i, z, J, H, K, and WISE W1,W2,W3,W4 
-bands, all, if necessary, converted to the AB magnitudes system. 
-
-We have the following statistics 
-
-   total number of SUSS 5.0 objects: 5,965,241
-
-    band(***)  number   variable(*)
-    ------- --------- -------- 
-    OM_UVW2   270,669   56,196
-    OM_UVM2   605,380   98,213
-    OM_UVW1 3,032,806  539,293
-    OM_U    1,787,315  268,583
-    OM_B    1,047,292  191,788
-    OM_V    1,530,269  300,549(**)
-    u_M     2,350,623
-    g_M     3,299,500
-    r_M     3,450,347
-    i_M     3,310,077
-    z_M     3,243,624
-    y_M     2,312,799
-    J_M     1,199,976
-    H_M       206,977
-    K_M     1,032,516
-    WISE_W1 1,793,060
-    WISE_W2 1,793,069
-    WISE_W3 1,791,815
-    WISE_W4 1,792,226
-
-
-    Notes:
-    (*) the variability is based on 
-    (**) most objects with the OM_V variable flag have no entry in Gaia DR3 (only 4,144 have);
-        It should be noted that the OM V magnitude distribution is not anomalous. This 
-        suggests 19.6% of sources are not in the Gaia DR3 due to variability. 
-    (***) Numbers from merged PanSTARRS, SkyMapper, UKIDS, VIRGO, and SDSS have _M.
-
-"XMMOM_SUSS5.0_Sources_v0_1_aug.fits": Of the total, 1.345,077 objects only have OM 
-magnitudes; Of those. only 2872 have a Gaia DR3 counterpart. This is only 0.21%, which is 
-mostly due to the brightness limit of Gaia being 21 and otherwise suggesting
-that these 1,342,205 UV sources are UV-bright. Saved in uv_bright_sources.fits: one sees 
-two components on the sky plot, one evenly distributed, another with clumps in a few  
-spots, like for the LMC and SMC, and the CDFS.   A UV colour-colour plot shows that these 
-UV sources are centered on colours uvw2-uvm2 = 0.1, uvm2-uvw1 = 0.25. Therefore these are 
-likely not stars. 
-[uv_bright_sources.fits subset from XMMOM_SUSS5.0_Sources_v0_1_traininginput.fits, the 
-latter which was made by computing mean magnitudes and colours and adding a class 
-(stars:0, QSO:1, galaxies:2) for the training sets and was a further enhancement 
-from XMMOM_SUSS5.0_Sources_v0_1_aug.fits (on Atrium)]
-
-
-
-
-
-
-
-
-
-###### this wiki is in progress. More will be added. #####
-
-
-# Variable sources
-
-    first extract the set of light curves for selected sources
+We first extract the set of light curves for selected sources
     
-    The selection criteria are:
+The main selection criteria are:
+
        1. data quality good: <band>_quality_flag=0
        2. more than 5 good quality observations
        3. distance to nearest source > 6"
        4. chi-squared-reduced > 5
- 
-    June 2024
-    So far, we have selected transients based on Nobs and Chi2-reduced, but not selected 
-    on whether the source was detected in the OM processing as extended or pointlike. 
-    That is important because extended sources are measured using isophotal photometry, 
-    and that depends on the exposure time, where the longer exposures exhibit the fainter 
-    outer regions of galaxies. So in the next part we collect the relevant observations 
-    for each source, but then deselect those which have less than 10 pointlike 
-    observations. 
-    
-    25 July 2024 forced chi2 to use only qual=0 data 
-    band, all $N(qual=0) > 10$ & 4N(qual=0)>10$ + $\chi^2_red(qual=0) > 6$ \\
-    uvw2 &   4066 &   48 \\
-    uvm2 &   3533 &   24 \\
-    uvw1 &  23095 &  430 \\
-    u    &  13549 &  275 \\
-    b    &  14399 &  163 \\
-    v    &  15970 &  168 \\
-    all  &  74612 & 1108 \\
-    
-    29Aug 2024: using XMM-OM-SUSS5.0ep_singlerecs_v4_classified_v6.fit... and selecting 
-    UVW2_CHISQ/UVW2_NOBS>5&UVW2_SRCDIST>6&UVW2_QUALITY_FLAG==0&UVW2_NOBS>5|UVM2_CHISQ/UVM2_NOBS>5&UVM2_SRCDIST>6&UVM2_QUALITY_FLAG==0&UVM2_NOBS>5|UVW1_CHISQ/UVW1_NOBS>5&UVW1_SRCDIST>6&UVW1_QUALITY_FLAG==0&UVW1_NOBS>5|U_CHISQ/U_NOBS>5&U_SRCDIST>6&U_QUALITY_FLAG==0&U_NOBS>5|B_CHISQ/B_NOBS>5&B_SRCDIST>6&B_QUALITY_FLAG==0&B_NOBS>5|V_CHISQ/V_NOBS>5&V_SRCDIST>6&V_QUALITY_FLAG==0&V_NOBS>5
-    I obtain 10,632 sources
-    But.. SimbadxSUSS5_variable_sources.fits (V8) only has 3448 records. Writing to 
-    SimbadxSUSS5_variable_sources_alternate.fits in var_lc
-    My code recalculates Chi2red and then the number of sources with chi2red>5 drops to 
-    3448 sources
 
-      
-    mkdir var_lc
-    
-    do in ipython:
-    from cats import xmm2athena as xmm2
-    xmm2.make_file_variable(band='uvw2',chi2_red_min=5.,minnumber=5,min_srcdist=6.)
-    xmm2.make_file_variable(band='uvm2',chi2_red_min=5.,minnumber=5,min_srcdist=6.,chatter=3)
-    xmm2.make_file_variable(band='uvw1',chi2_red_min=5.,minnumber=5,min_srcdist=6.,chatter=3)
-    xmm2.make_file_variable(band='u',chi2_red_min=5.,minnumber=5,min_srcdist=6.,chatter=3)
-    xmm2.make_file_variable(band='b',chi2_red_min=5.,minnumber=5,min_srcdist=6.,chatter=3)
-    xmm2.make_file_variable(band='v',chi2_red_min=5.,minnumber=5,min_srcdist=6.,chatter=3)
-   
-    found 3448 sources (w2:263,m2:150,w1:1278,u:702,b:506,v:549)  
-    
-    where def make_file_variable( band='uvw1', minnumber=10, maxnumber=1000, 
-         chi2_red_min=5., 
-         inputdir='/Volumes/DATA11/data/catalogs/suss_gaia_epic/v3/',
-            ##inputcat="XMM-OM-SUSS5.0ep_singlerecs_v4_classified_v6xSIMBAD.fits.gz",
-         inputcat="XMM-OM-SUSS5.0ep_singlerecs_v4_classified_v6.fits",
-         selectrecs=[0,60000000.], plotit=False, onlyqualzero=False,
-         min_srcdist=6.0,
-         chatter=2):
-   
-    in shell do: 
-    cd var_lc
-    ls -1  *.fits > allsources.txt
-    
-    in topcat edit allsources.txt:
-    topcat: new col; test=split(col1,"_"); name=concat(test[0]," ",test[1])
-    rename col1 filename
-    
-    Select all sources in 
-        inputcat="XMM-OM-SUSS5.0ep_singlerecs_v4_classified_v6.fits",
-    which match allsources.txt (but need to replace _ with " " in name
-        match with all from allsources.txt: name , filename 
-        => SimbadxSUSS5_variable_sources_v8.fits
-    use "best match for each table 1 row" and "all from 1"     
-    
-    match this to CDS/GaiaVarSumm to find matches to Gaia variables 
-    add column GaiaVar after using a match to Gaia Var in topcat and retaining the 
-        object variable classification, and Gmagmean for selection as GaiaVar
-    add column SimbadVar for the match to Simbad variables (see below for the selection)
-    --> 268 vars (out 3448) 7.7%
-    
-    match this to Simbad 
-    
-    select from Simbad/Main_type the variable types identified by Ada
-    main_type=="QSO"|main_type=="AGN"|main_type=="BLLAC"|main_type=="Blazar"|
-    main_type=="SN"|main_type=="**"|main_type=="EB*"|main_type=="Cepheid"|
-    main_type=="AeBe"|main_type=="BYDra"|main_type=="Eruptive"|main_type=="XRB"|
-    main_type=="LPV"|main_type=="Mira"|main_type=="OrionV"|main_type=="Nova"|
-    main_type=="Pulsating*"|main_type=="Pulsar"|main_type=="Variable"|
-    main_type=="HMXB"|main_type=="RRLyr"|main_type=="Rotation"|
-    main_type=="SpBinaries"|main_type=="Symbiotic*"|main_type=="YSO"|
-           or:
-main_type=="QSO"|main_type=="AGN"|main_type=="BLLAC"|main_type=="Blazar"|main_type=="SN"|main_type=="**"|main_type=="EB*"|main_type=="Cepheid"|main_type=="AeBe"|main_type=="BYDra"|main_type=="Eruptive"|main_type=="XRB"|main_type=="LPV"|main_type=="Mira"|main_type=="OrionV"|main_type=="Nova"|main_type=="Pulsating*"|main_type=="Pulsar"|main_type=="Variable"|main_type=="HMXB"|main_type=="RRLyr"|main_type=="Rotation"|main_type=="SpBinaries"|main_type=="Symbiotic*"|main_type=="YSO"
+The processing is done in two stages in xmm2athena.py. The first, preprocessing(), and the second post_process_variables1(), while the processing parameters are defined in the first 68 lines if xmm2athena.py. 
+To start processing after editing xmm2athena with correct paths, assuming the directory for the variables is var_lc, (note the processing creates many files):
 
+       ipython --pylab
+       import xmm2athena as xmm
+       X1 = xmm.preprocessing()
+       X2 = xmm.post_process_variables1()
+
+Several issues are addressed on the way, like possible double entries for an obsid (SUSS 5). Another is that during the retrieval of all observations for a source directly from the SUSS catalogue, observations with lesser quality a reintroduced into the analysis. At two points these are being filtered back out so that we only obtain data of good quality. 
+
+The output from these processes is a fits file for each variable source. The fits file includes all observations, also the ones of lesser quality, but that information is retained in the table extension. 
+
+Next we want to make a plot for each of the fits files/sources. The June 2025 software filters out all data not quality zero (good). In the terminal shell do: 
+
+       Example of use: 
+
+       ipython --pylab
+       from astropy.table import Table
+       cd var_lc
+       ls -1 *.fits > allfiles.txt
+       vi allfiles.txt <= add first row "name"
+       t = Table.read('allfiles.txt',format='ascii')
+       from cats import xmm2athena as xmm2
+       for ff in t['name'][0:10]:
+            xmm2.plot_lc(ff) 
+
+
+
+## possible further work can be that in stilts you match this to Simbad 
     
-    -> 174 variables (out of 3448) much overlap with GaiaVar
-    add SimbadVar, GaiaVar boolean columns
-    
-    save the catalogue file:
-        => SimbadxSUSS5_variable_sources_vXX.fits
+      select from Simbad/Main_type the variable types identified
+
+      main_type=="QSO"|main_type=="AGN"|main_type=="BLLAC"|main_type=="Blazar"|
+      main_type=="SN"|main_type=="**"|main_type=="EB*"|main_type=="Cepheid"|
+      main_type=="AeBe"|main_type=="BYDra"|main_type=="Eruptive"|main_type=="XRB"|
+      main_type=="LPV"|main_type=="Mira"|main_type=="OrionV"|main_type=="Nova"|
+      main_type=="Pulsating*"|main_type=="Pulsar"|main_type=="Variable"|
+      main_type=="HMXB"|main_type=="RRLyr"|main_type=="Rotation"|
+      main_type=="SpBinaries"|main_type=="Symbiotic*"|main_type=="YSO"|
+
 
